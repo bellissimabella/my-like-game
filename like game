@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Like Game ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffb6d9, #b9a7ff);
+    color: #54275e;
+  }
+
+  .game {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    width: 300px;
+    max-width: 85%;
+    box-shadow: 0 10px 35px #75408040;
+  }
+
+  h1 { color: #ed4b91; }
+
+  .heart {
+    font-size: 75px;
+    margin: 15px;
+  }
+
+  .score {
+    font-size: 32px;
+    font-weight: bold;
+  }
+
+  button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 25px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 8px;
+  }
+
+  #likeButton {
+    background: #ff4f91;
+    color: white;
+  }
+
+  #startButton {
+    background: #7655db;
+    color: white;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  #message {
+    min-height: 24px;
+  }
+</style>
+</head>
+
+<body>
+<div class="game">
+  <h1>❤️ The Like Game</h1>
+
+  <div class="heart">💖</div>
+
+  <p>Collect as many likes as you can!</p>
+
+  <p>Time left: <strong id="time">15</strong>s</p>
+
+  <p class="score">
+    Likes: <span id="score">0</span>
+  </p>
+
+  <button id="likeButton" disabled>
+    ❤️ LIKE!
+  </button>
+
+  <br>
+
+  <button id="startButton">
+    Start Game
+  </button>
+
+  <p id="message">Press Start Game to play!</p>
+</div>
+
+<script>
+  let score = 0;
+  let time = 15;
+  let timer;
+  let playing = false;
+
+  const scoreText = document.getElementById("score");
+  const timeText = document.getElementById("time");
+  const likeButton = document.getElementById("likeButton");
+  const startButton = document.getElementById("startButton");
+  const message = document.getElementById("message");
+
+  startButton.addEventListener("click", function() {
+    clearInterval(timer);
+
+    score = 0;
+    time = 15;
+    playing = true;
+
+    scoreText.textContent = score;
+    timeText.textContent = time;
+    message.textContent = "Go! Collect those likes!";
+    likeButton.disabled = false;
+    startButton.textContent = "Restart Game";
+
+    timer = setInterval(function() {
+      time--;
+      timeText.textContent = time;
+
+      if (time <= 0) {
+        clearInterval(timer);
+        playing = false;
+        likeButton.disabled = true;
+        message.textContent =
+          "Game over! You collected " + score + " likes! 🎉";
+        startButton.textContent = "Play Again";
+      }
+    }, 1000);
+  });
+
+  likeButton.addEventListener("click", function() {
+    if (!playing) return;
+
+    score++;
+    scoreText.textContent = score;
+  });
+</script>
+</body>
+</html>
